@@ -16,7 +16,7 @@
 中文直译为本地分支，也就是我们平时在本地进行操作得分支，在git中默认为master。
 ## 2.Remote branch
 我自己的理解就是直接指向远程库(github中得res)的分支，也可以说是本地库与远程库连接的桥梁，用来跟踪远程分支的变化。
-3.Tracking branch
+## 3.Tracking branch
 跟踪分支，这是一种和远程分支直接建立联系的本地分支。举个例子，如你在跟踪分支上运行git pull和git push时，对于前者，它会自动的往相应的remote branch上获取数据文件（fetch）然后再合并（merge）到该分支上；对于后者，它会自动的push的相应的remote branch上实施数据的远程库上传。
 ## 说一些我自己的理解：
 我觉得tracking branch像是个窗口，负责数据的推送和接受，具体的过程是需要remote branch的协助，就像是餐厅的传菜的过程，tracking branch就是个用餐区和厨房的连接口（传菜口），remote branch就是装菜的碟子，厨房就是local branch，碟子本身就是属于厨房的，盘中的饭菜就是我们想要传输的数据文件。
@@ -28,6 +28,6 @@
 当我们完成一个开发任务后想要把数据文件合并到master分支上的时候一般分为总所周知的两个步骤：先执行git add <filename>的命令，这一步其实就是把文件从工作区转移到了版本库中的暂存区，具体可以输入指令git status查看。其次是执行git commit –m “<statement>”的命令，这一步便会把暂存区中的文件合并到master分支上。
 # 4.几种merge的差别
 Git中的合并（merge）大概分为3种，第一种是简单粗暴的fast-forward，第二种是squash，第三种是--no-ff，大致的解析图如下图所示：![](https://github.com/li66709262/learngit2/blob/master/3.jpg)
-先说第一种，**fast-forward，以这种方式合并分支时有个前提条件，就是冲突已经被解决。在满足条件的前提下git会直接把HEAD指针直接指向最新的一次分支提交（commit），这种方式合并的速度快但缺点也很明显，当你删除分支的时候，关于分支的相关内容也会被同时删除导致信息的流失。
-**--no-ff，这种模式下合并会直接禁用fast-forward，保留分支的提交(commit)信息。
-**--squash，这种模式多用于把许多不必要的commit压缩，当我们在开发时发现commit的信息很乱，我们不想把这些信息带到历史种，merge --squash提供了帮助，它会将所有的commit整合，但并不移动HEAD指针，等到压缩完成后，再进行最终的合并。
+## 先说第一种，fast-forward，以这种方式合并分支时有个前提条件，就是冲突已经被解决。在满足条件的前提下git会直接把HEAD指针直接指向最新的一次分支提交（commit），这种方式合并的速度快但缺点也很明显，当你删除分支的时候，关于分支的相关内容也会被同时删除导致信息的流失。
+## --no-ff，这种模式下合并会直接禁用fast-forward，保留分支的提交(commit)信息。
+## --squash，这种模式多用于把许多不必要的commit压缩，当我们在开发时发现commit的信息很乱，我们不想把这些信息带到历史种，merge --squash提供了帮助，它会将所有的commit整合，但并不移动HEAD指针，等到压缩完成后，再进行最终的合并。
