@@ -22,4 +22,8 @@
 我觉得tracking branch像是个窗口，负责数据的推送和接受，具体的过程是需要remote branch的协助，就像是餐厅的传菜的过程，tracking branch就是个用餐区和厨房的连接口（传菜口），remote branch就是装菜的碟子，厨房就是local branch，碟子本身就是属于厨房的，盘中的饭菜就是我们想要传输的数据文件。
 # 3.三个区的概念
 ## 1.工作区（Working Directory）
-这里的工作区指的就是我们电脑里存放数据文件的文件目录。如我在电脑中创建了一个目录learngit，其中有些我要处理并想分享到github上的远程库的东西：![](https://github.com/li66709262/learngit2/blob/master/1.png)
+这里的工作区指的就是我们电脑里存放数据文件的文件目录。如我在电脑中创建了一个目录learngit，其中有些我要处理并想分享到github上的远程库的东西：![界面图](https://github.com/li66709262/learngit2/blob/master/1.png)
+## 2.版本库（Repository）
+其实版本库包含了两个区域，一个是被称为stage/index的暂存区，一个是git初始化时自动生成的第一个分支master，另外还有指向master的一个指针叫HEAD，工作区和版本库中各区域的关系图如下：![各区关系图](https://github.com/li66709262/learngit2/blob/master/12.jpg)
+当我们完成一个开发任务后想要把数据文件合并到master分支上的时候一般分为总所周知的两个步骤：先执行git add <filename>的命令，这一步其实就是把文件从工作区转移到了版本库中的暂存区，具体可以输入指令git status查看。
+其次是执行git commit –m “<statement>”的命令，这一步便会把暂存区中的文件合并到master分支上。
